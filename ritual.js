@@ -148,13 +148,20 @@ function rtVenk(tm) {
   ctx.strokeStyle = '#ffd36b'; ctx.lineWidth = 3;
   for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(cx, H * 0.35 + i * 18, 22 - i * 3, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
   ctx.lineWidth = 1;
-  ctx.fillStyle = '#4a2e1e'; ctx.beginPath(); ctx.ellipse(cx, H * 0.3, 24, 28, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#ffd36b'; ctx.beginPath(); ctx.moveTo(cx - 28, H * 0.265); ctx.lineTo(cx, H * 0.17); ctx.lineTo(cx + 28, H * 0.265); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#ff5a4a'; ctx.beginPath(); ctx.arc(cx, H * 0.185, 4, 0, 7); ctx.fill();
-  // namam
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath();
-  ctx.moveTo(cx - 9, H * 0.265); ctx.lineTo(cx - 9, H * 0.3); ctx.quadraticCurveTo(cx, H * 0.315, cx + 9, H * 0.3); ctx.lineTo(cx + 9, H * 0.265); ctx.stroke();
-  ctx.strokeStyle = '#e83a2a'; ctx.beginPath(); ctx.moveTo(cx, H * 0.265); ctx.lineTo(cx, H * 0.305); ctx.stroke(); ctx.lineWidth = 1;
+  const hy = H * 0.31;
+  ctx.fillStyle = '#4a2e1e'; ctx.beginPath(); ctx.ellipse(cx, hy, 22, 26, 0, 0, 7); ctx.fill();
+  // crown (kireetam)
+  ctx.fillStyle = '#ffd36b'; ctx.beginPath();
+  ctx.moveTo(cx - 24, hy - 12); ctx.lineTo(cx - 14, hy - 38); ctx.lineTo(cx, hy - 54); ctx.lineTo(cx + 14, hy - 38); ctx.lineTo(cx + 24, hy - 12); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ff5a4a'; ctx.beginPath(); ctx.arc(cx, hy - 34, 4, 0, 7); ctx.fill();
+  // namam on forehead
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5; ctx.beginPath();
+  ctx.moveTo(cx - 8, hy - 12); ctx.lineTo(cx - 8, hy - 1); ctx.quadraticCurveTo(cx, hy + 3, cx + 8, hy - 1); ctx.lineTo(cx + 8, hy - 12); ctx.stroke();
+  ctx.strokeStyle = '#e83a2a'; ctx.beginPath(); ctx.moveTo(cx, hy - 12); ctx.lineTo(cx, hy); ctx.stroke(); ctx.lineWidth = 1;
+  // half-closed eyes
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.ellipse(cx - 9, hy + 8, 5, 2.2, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx + 9, hy + 8, 5, 2.2, 0, 0, 7); ctx.fill();
 }
 
 function rtDeity(d, tm) {
@@ -228,7 +235,7 @@ function rtDraw(tm) {
   rtShrine(d, tm); rtDeity(d, tm);
   // streak lamps
   const n = R.extras;
-  if (n) {
+  if (n && (R.phase === 'extras' || R.phase === 'end')) {
     const sp = Math.min(58, (W / 2 - 26) / (Math.ceil(n / 2) + 0.5)), sc = Math.min(0.7, sp / 62);
     for (let i = 0; i < n; i++) {
       const x = W / 2 + (i % 2 ? 1 : -1) * (Math.floor(i / 2) + 1) * sp;
@@ -280,7 +287,7 @@ function playRitual(done) {
   const now = performance.now();
   R = {
     done, d, type, phase: 'light', lit: 0, milk: 0, pour: false, drag: false, back: false, st: 0, pt: 0, finished: false,
-    extras: Math.min(S.streak, 11) - 1, sx: W / 2, sy: H * 0.9, x: W / 2, y: H * 0.9, tx: W / 2, ty: H * 0.76,
+    extras: Math.min(S.streak, 11) - 1, sx: W / 2, sy: H * 0.84, x: W / 2, y: H * 0.84, tx: W / 2, ty: H * 0.72,
     t0: now, last: now, raf: 0
   };
   cv.style.touchAction = 'none';
