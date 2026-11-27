@@ -1,0 +1,12 @@
+{
+  "name": "Cleanse",
+  "short_name": "Cleanse",
+  "description": "A small ritual of peace. Let go, in 30 seconds.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#120a2e",
+  "theme_color": "#120a2e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

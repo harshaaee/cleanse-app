@@ -1,0 +1,52 @@
+:root{--c1:#120a2e;--c2:#ff7a18;--c3:#ffd36b;--bg:#120a2e;--fg:#f5f1ff;--mut:#a79fc4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100%;position:relative}
+.screen{display:none;min-height:100vh;padding:28px 20px calc(28px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;text-align:center;gap:14px;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--c2) 35%,transparent),transparent 60%),var(--bg)}
+.screen.active{display:flex}
+.logo{font-size:64px;margin-top:40px}
+h1{font-size:40px;letter-spacing:1px}
+h2{font-size:26px;margin-top:20px}
+.sub{color:var(--mut);font-size:15px;line-height:1.45;max-width:340px}
+.card{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+input{padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--fg);font-size:16px}
+.btn{width:100%;padding:15px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--c2),var(--c3));color:#1a1030;font-weight:700;font-size:17px;cursor:pointer}
+.btn.big{padding:18px;font-size:19px;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.25)}
+.btn:active{transform:scale(.98)}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;cursor:pointer}
+.hidden{display:none!important}
+.err{color:#ff8a8a;font-size:14px;min-height:18px}
+.note{font-size:14px;color:var(--c3)}
+.tiny{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:6px}
+.grid button{padding:18px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:var(--fg);font-size:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center}
+.grid button span{font-size:30px}
+.grid button:active{background:rgba(255,255,255,.15)}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.ringWrap{position:relative;width:230px;height:230px;margin:10px 0}
+.ring{width:100%;height:100%}
+.ringBg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:14}
+.ringFg{fill:none;stroke:#ff5a5a;stroke-width:14;stroke-linecap:round;stroke-dasharray:502.65;stroke-dashoffset:0;transition:stroke-dashoffset .3s,stroke .3s}
+.ringText{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#meterNum{font-size:56px;font-weight:800}
+#meterNum::after{content:"%";font-size:24px;color:var(--mut)}
+#meterLabel{font-size:14px;color:var(--mut);letter-spacing:2px;text-transform:uppercase}
+.stats{display:flex;gap:28px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:26px}
+.stats span{font-size:12px;color:var(--mut)}
+#s-anim{padding:0;position:relative;background:#000}
+#cv{width:100%;height:100vh;display:block}
+#animText{position:absolute;left:0;right:0;bottom:12%;font-size:20px;padding:0 24px;text-shadow:0 2px 12px #000;transition:opacity .6s}
+.shareCard{align-items:center;text-align:center;background:linear-gradient(160deg,var(--c1),color-mix(in srgb,var(--c2) 55%,var(--c1)));margin-top:30px;padding:30px 18px}
+.shareEmoji{font-size:64px}
+.shareBig{font-size:34px;font-weight:800}
+.shareMeter{font-size:18px;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{width:100%;max-width:480px;background:#1d1440;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--fg);font-size:15px}
+.seg button.on{background:rgba(255,255,255,.18);border-color:var(--c3)}
+.demo{font-size:12px;color:var(--c3)}
