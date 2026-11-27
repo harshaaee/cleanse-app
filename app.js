@@ -99,6 +99,7 @@ function home() {
   $('stStreak').textContent = S.streak;
   $('stTotal').textContent = S.total;
   setRing(m);
+  if (S.faith === 'hindu' && typeof hinduHome === 'function') hinduHome(); else $('diyaWrap').classList.add('hidden');
   show('s-home');
 }
 $('btnCleanse').onclick = () => $('payModal').classList.remove('hidden');
@@ -148,7 +149,8 @@ function runCleanse() {
   const t = today(), y = new Date(Date.now() - 864e5).toDateString();
   if (S.lastDay !== t) { S.streak = S.lastDay === y ? S.streak + 1 : 1; S.lastDay = t; }
   save();
-  playScene(S.faith, result);
+  if (S.faith === 'hindu' && typeof playRitual === 'function') playRitual(result);
+  else playScene(S.faith, result);
 }
 
 // ---------- RESULT ----------
