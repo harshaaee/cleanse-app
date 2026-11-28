@@ -35,6 +35,17 @@ function hinduHome() {
     b.onclick = () => { if (!ok) return; S.diya = k; save(); hinduHome(); };
     box.appendChild(b);
   });
+  const hb = $('handChips');
+  if (hb) {
+    hb.innerHTML = '';
+    [['male', 'Male hand'], ['female', 'Female hand']].forEach(h => {
+      const b = document.createElement('button');
+      b.className = 'chip' + ((S.hand || 'male') === h[0] ? ' on' : '');
+      b.textContent = h[1];
+      b.onclick = () => { S.hand = h[0]; save(); hinduHome(); };
+      hb.appendChild(b);
+    });
+  }
 }
 
 // ---------- drawing ----------
@@ -218,7 +229,7 @@ function rtUpdate(dt) {
     if (R.pt > n * 0.35 + 0.9) { R.phase = 'end'; R.pt = 0; rtSay(rtEndText()); }
   } else if (R.phase === 'end') {
     R.pt += dt;
-    if (R.pt > 2.4) rtFinish();
+    if (R.pt > 6) rtFinish();
   }
 }
 
@@ -279,6 +290,7 @@ function rtFinish() {
 }
 
 function playRitual(done) {
+  if (typeof POND !== 'undefined' && POND.style === 'pond' && typeof playPond === 'function') return playPond(done);
   show('s-anim'); resize();
   cancelAnimationFrame(raf);
   const d = DEITY[new Date().getDay()];
